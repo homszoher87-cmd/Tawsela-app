@@ -16,6 +16,8 @@ jobs:
       - run: npm install
       - run: npm run build
       - run: npx cap add android
+      - run: npm install -D @capacitor/assets
+      - run: mkdir -p assets && convert icon-512.png -resize 1024x1024 assets/icon.png && npx capacitor-assets generate --android
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
