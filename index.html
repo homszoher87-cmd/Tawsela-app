@@ -387,7 +387,7 @@ $("logout").onclick=()=>{try{localStorage.removeItem("driverPhone");localStorage
       const div=document.createElement("div");
       div.className="card";
       div.innerHTML="<b>"+r.name+"</b> ("+(r.status==="approved"?"✅ مقبول":"⏳ ناطر موافقة")+")<br>📞 "+r.phone+"<br>🚗 لوحة: "+(r.plate||"-")+"<br>💳 شام كاش: "+(r.shamCash||"-");
-  if(r.idPhoto){const im=document.createElement("img");im.src=r.idPhoto;im.style.cssText="width:180px;border-radius:12px;display:block;margin:8px 0";div.appendChild(im);}    if(r.status!=="approved"){
+  if(r.idPhoto && r.status!=="approved"){const im=document.createElement("img");im.src=r.idPhoto;im.style.cssText="width:180px;border-radius:12px;display:block;margin:8px 0";div.appendChild(im);}    if(r.status!=="approved"){
         const b=document.createElement("button");
         b.textContent="موافقة ✅";const rb=document.createElement("button");rb.textContent="رفض ❌";rb.style.cssText="background:#c0392b;color:#fff;margin:4px";rb.onclick=()=>{if(confirm("رفض هذا السائق؟"))updateDoc(doc(db,"drivers",d.id),{status:"rejected"})};div.appendChild(rb);
         b.onclick=()=>updateDoc(doc(db,"drivers",d.id),{status:"approved"});
