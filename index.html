@@ -302,6 +302,7 @@ async function doLogin(){
       const box=$("rides"),mine=$("myRides");
       box.innerHTML="";mine.innerHTML="";
       let newCount=0,myCount=0;
+      let busy=false;snap.forEach(d=>{const r=d.data();if(r.driverPhone===driver.phone&&(r.status==="pendingCommission"||r.status==="accepted"))busy=true;});
       snap.forEach(d=>{
         const r=d.data();
         const commission=Math.round((r.price||0)*COMMISSION);
