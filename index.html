@@ -308,7 +308,7 @@ async function doLogin(){
         const commission=Math.round((r.price||0)*COMMISSION);
         if(r.status==="new"){
           newCount++;
-          if(online){
+          if(online&&!busy){
             const div=document.createElement("div");
             div.className="card";
             div.innerHTML="🚕 طلب جديد<br>📍 من: <b>"+(r.fromPlace||"-")+"</b><br>🏁 إلى: <b>"+(r.toPlace||"-")+"</b><br>📏 "+(r.km||"?")+" كم | 💵 "+(r.price||"?")+" ليرة جديدة<br>عمولة الشركة 8%: <b>"+commission+" ليرة</b><br>🔒 رقم الزبون بيطلع بعد موافقة الإدارة";
