@@ -82,6 +82,12 @@ function initMap(){
 <select id="toPlace"></select>
 <p id="mapHint">📍 اكبس الخريطة: أول كبسة من وين، تاني كبسة لوين</p>
 <div id="map"></div><p id="price"></p>
+  <button class="blue" onclick="myLocation()">📍 موقعي الحالي</button>
+<button class="gray" onclick="resetMap()">🔄 مسح النقط وإعادة التحديد</button>
+<script>
+function resetMap(){fromPoint=null;toPoint=null;km=0;price=0;if(map)map.eachLayer(function(l){if(!(l instanceof L.TileLayer))map.removeLayer(l);});document.getElementById("price").textContent="";document.getElementById("mapHint").textContent="📍 اكبس الخريطة: أول كبسة من وين، تاني كبسة لوين";}
+function myLocation(){if(!navigator.geolocation){alert("موبايلك ما بيدعم الموقع");return;}document.getElementById("mapHint").textContent="⏳ عم نجيب موقعك...";navigator.geolocation.getCurrentPosition(function(p){resetMap();fromPoint={lat:p.coords.latitude,lng:p.coords.longitude};map.setView(fromPoint,15);L.marker(fromPoint).addTo(map).bindPopup("📍 موقعك").openPopup();document.getElementById("mapHint").textContent="✅ هلق اكبس لوين رايح";},function(){document.getElementById("mapHint").textContent="⚠️ اسمح بالموقع من المتصفح وجرّب تاني";});}
+</script>
 <button id="send">تقديم طلب سيارة 🚕</button>
 <div id="rideStatus"></div>
 <p id="msg"></p>
