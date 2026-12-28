@@ -338,11 +338,12 @@ async function doLogin(){
             div.appendChild(done);
           }
           mine.appendChild(div);
-        }
+        
       });
       if(online&&lastNewCount>=0&&newCount>lastNewCount)beep();
       lastNewCount=newCount;
       if(!online)box.innerHTML="إنت غير متصل";
+        else if(busy)box.innerHTML="إنت مشغول بمشوار 🚕";
       else if(!newCount)box.innerHTML="ما في طلبات جديدة";
       if(!myCount)mine.innerHTML="ما عندك طلبات";
     });
