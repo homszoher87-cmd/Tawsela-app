@@ -332,7 +332,7 @@ async function doLogin(){
             const cancel=document.createElement("button");cancel.className="red";cancel.textContent="إلغاء ورجوع الطلب ❌";cancel.onclick=()=>{if(confirm("تلغي ويرجع الطلب لباقي السائقين؟"))updateDoc(doc(db,"rides",d.id),{status:"new",driverName:"",driverPhone:"",driverPlate:"",commission:0});};div.appendChild(cancel);
           }else{
             div.innerHTML="✅ الإدارة وافقت، اتصل بالزبون<br><b>"+r.name+"</b><br>📞 <a href='tel:"+r.phone+"'>"+r.phone+"</a><br>📍 من: "+(r.fromPlace||"-")+"<br>🏁 إلى: "+(r.toPlace||"-")+"<br>📏 "+r.km+" كم | 💵 "+r.price+" ليرة جديدة<br><a target='_blank' href='https://www.google.com/maps/dir/?api=1&origin="+r.fromLat+","+r.fromLng+"&destination="+r.toLat+","+r.toLng+"'>🗺️ افتح الطريق</a>";
-            const done=document.createElement("button");
+           const arr=document.createElement("button");arr.textContent=r.arrived?"✅ وصلت، ناطر الزبون":"وصلت 📍";arr.disabled=!!r.arrived;arr.onclick=()=>updateDoc(doc(db,"rides",d.id),{arrived:true});div.appendChild(arr); const done=document.createElement("button");
             done.textContent="تم المشوار ✅";
             done.onclick=()=>updateDoc(doc(db,"rides",d.id),{status:"done"});
             div.appendChild(done);
