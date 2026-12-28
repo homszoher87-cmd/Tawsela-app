@@ -261,7 +261,7 @@ price=Math.round(km*200/50)*50;
         box.appendChild(cancel);
       }else if(r.status==="accepted"){
         box.innerHTML="<div class='card'>✅ الكابتن جاييك<br>🧑‍✈️ "+r.driverName+"<br>🚗 لوحة: "+(r.driverPlate||"-")+"<br>📞 <a href='tel:"+r.driverPhone+"'>"+r.driverPhone+"</a><br>📍 من: "+r.fromPlace+"<br>🏁 إلى: "+r.toPlace+"<br>💵 السعر: "+r.price+" ليرة جديدة</div>";
-      }else if(r.status==="done"){
+    if(r.arrived)box.innerHTML="<div class='card'>📍 <b>الكابتن وصل، انزل لعندو</b><br>🧑‍✈️ "+r.driverName+"<br>🚗 لوحة: "+(r.driverPlate||"-")+"<br>📞 <a href='tel:"+r.driverPhone+"'>"+r.driverPhone+"</a></div>";  }else if(r.status==="done"){
         box.innerHTML="<div class='card'>🏁 تم المشوار، الحمدلله عالسلامة</div>";
       }else if(r.status==="cancelled"){
         box.innerHTML="<div class='card'>❌ انلغى الطلب</div>";
