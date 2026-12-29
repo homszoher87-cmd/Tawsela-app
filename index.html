@@ -382,6 +382,7 @@ $("logout").onclick=()=>{try{localStorage.removeItem("driverPhone");localStorage
       reject.className="red";reject.textContent="ما وصلتني، رفض ❌";
       reject.onclick=()=>updateDoc(doc(db,"rides",d.id),{status:"new",driverName:"",driverPhone:"",driverPlate:"",commission:0});
       div.appendChild(reject);
+      if(r.payMethod=="شام كاش")b.textContent="✅ وصلتني الأجرة وحوّلت للسائق";
       box.appendChild(div);
     });
     if(!count)box.innerHTML="ما في عمولات ناطرة";
