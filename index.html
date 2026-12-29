@@ -83,7 +83,8 @@ function initMap(){
 <p id="mapHint">📍 اكبس الخريطة: أول كبسة من وين، تاني كبسة لوين</p>
 <div id="map"></div><p id="price"></p>
   <label>💳 طريقة الدفع؟</label>
-<select id="payMethod"><option value="كاش">💵 كاش للسائق</option><option value="شام كاش">📱 شام كاش للشركة</option></select>
+<select id="payMethod" onchange="document.getElementById('payHint').textContent=this.value.includes('شام')?'📱 حوّل على حساب شام كاش الشركة: bff7839a1ada948d72e5c104f99705d2':''""><option value="كاش">💵 كاش للسائق</option><option value="شام كاش">📱 شام كاش للشركة</option></select>
+  <option value="💵 كاش للسائق">💵 كاش للسائق</option><option value="📱 شام كاش">📱 شام كاش للشركة</option></select>
 <p id="payHint"></p>
   <button class="blue" onclick="myLocation()">📍 موقعي الحالي</button>
 <button class="gray" onclick="resetMap()">🔄 مسح النقط وإعادة التحديد</button>
