@@ -406,6 +406,7 @@ $("logout").onclick=()=>{try{localStorage.removeItem("driverPhone");localStorage
         b.onclick=()=>updateDoc(doc(db,"drivers",d.id),{status:"approved"});
         div.appendChild(b);
       }
+  const pb=document.createElement("button");pb.textContent="🔑 تغيير كلمة السر";pb.onclick=async()=>{const np=prompt("كلمة السر الجديدة لـ "+r.name);if(np)await updateDoc(doc(db,"drivers",d.id),{pass:np});};div.appendChild(pb);    box.appendChild(div);
       box.appendChild(div);
     });
     firstDrivers=false;
