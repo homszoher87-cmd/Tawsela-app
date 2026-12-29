@@ -257,7 +257,7 @@ if(!fromPoint||!toPoint){fromPoint=fromPoint||{lat:34.7324,lng:36.7137};toPoint=
 km=map.distance(fromPoint,toPoint)/1000||3;
 price=Math.round(km*200/50)*50;
 }  
-    const ref=await addDoc(collection(db,"rides"),{name:$("name").value,phone:$("phone").value,fromPlace:$("fromPlace").value,toPlace:$("toPlace").value,fromLat:fromPoint.lat,fromLng:fromPoint.lng,toLat:toPoint.lat,toLng:toPoint.lng,km:Number(km.toFixed(1)),price:price,status:"new",createdAt:serverTimestamp()});
+    const ref=await addDoc(collection(db,"rides"),{name:$("name").value,phone:$("phone").value,fromPlace:$("fromPlace").value,toPlace:$("toPlace").value,fromLat:fromPoint.lat,fromLng:fromPoint.lng,toLat:toPoint.lat,toLng:toPoint.lng,km:Number(km.toFixed(1)),price:price,status:"new",payMethod:$("payMethod").value,createdAt:serverTimestamp()});
     $("msg").textContent="";
     onSnapshot(doc(db,"rides",ref.id),snap=>{
       const r=snap.data(),box=$("rideStatus");
