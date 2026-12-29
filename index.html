@@ -199,10 +199,12 @@ const firebaseConfig={apiKey:"AIzaSyBI4ygnBL4OA4acQBylK8h5sdFng3xwA64",authDomai
 const db=getFirestore(initializeApp(firebaseConfig));
 const $=id=>document.getElementById(id);
 const COMMISSION=0.08;
-const COMPANY_SHAM_CASH="bff7839a1ada948d72e5c104f99705d2";
+ let COMPANY_SHAM_CASH="bff7839a1ada948d72e5c104f99705d2";
 let driver=null,online=true,lastNewCount=-1;
 let seenRides={},seenDrivers={},firstRides=true,firstDrivers=true;
-
+let ADMIN_PASS="Zoher1987";
+getDoc(doc(db,"settings","admin")).then(s=>{if(s.exists()){let d=s.data();if(d.pass)ADMIN_PASS=d.pass;if(d.shamCash)COMPANY_SHAM_CASH=d.shamCash;}}).catch(()=>{});
+$("saveSettings").onclick=async()=>{let p=$("newAdminPass").value.trim(),c=$("newShamCash").value.trim(),d={};if(p)d.pass=p;if(c)d.shamCash=c;if(!p&&!c){$("settingsMsg").textContent="اكتب كلمة سر أو رقم شام كاش أول";return;}await setDoc(doc(db,"settings","admin"),d,{merge:true});if(p)ADMIN_PASS=p;if(c)COMPANY_SHAM_CASH=c;$("settingsMsg").textContent="✅ انحفظت الإعدادات";};
 function beep(){
   try{
     const ctx=new (window.AudioContext||window.webkitAudioContext)();
@@ -355,7 +357,7 @@ async function doLogin(){
 }
 $("login").onclick=doLogin;
 $("logout").onclick=()=>{try{localStorage.removeItem("driverPhone");localStorage.removeItem("driverPass");}catch(e){} show("home");};$("adminEnter").onclick=()=>{
-  if($("adminPass").value!=="Zoher1987"){$("adminMsg").textContent="❌ كلمة السر غلط";return;}
+  if($("adminPass").value!==ADMIN_PASS){$("adminMsg").textContent="❌ كلمة السر غلط";return;}
   show("adminBox");
   onSnapshot(collection(db,"rides"),snap=>{
     const box=$("adminRides");box.innerHTML="";let count=0;
